@@ -2,7 +2,7 @@
 // SITE=your.domain npm run build  -> rewrites the site address on cards, share text and link previews.
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const DEFAULT = 'chatwrapped.pages.dev';
+const DEFAULT = 'groupchatwrapped.pages.dev';
 const SITE = (process.env.SITE || DEFAULT).replace(/^https?:\/\//, '').replace(/\/$/, '');
 const out = 'dist';
 rmSync(out, { recursive: true, force: true });

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chatwrapped.pages.dev/sitemap.xml
+Sitemap: https://groupchatwrapped.pages.dev/sitemap.xml

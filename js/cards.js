@@ -5,7 +5,7 @@ import { fmtDuration } from './stats.js';
 
 export const W = 1080;
 export const H = 1920;
-export const SITE = 'chatwrapped.pages.dev';
+export const SITE = 'groupchatwrapped.pages.dev';
 const PX = 88;
 const CW = W - PX * 2;
 
