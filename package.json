@@ -1,0 +1,12 @@
+{
+  "name": "chat-wrapped",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python -m http.server 5173",
+    "test": "node test/run.js",
+    "build": "node tools/build.js",
+    "e2e": "node tools/e2e.js .e2e",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name chatwrapped"
+  }
+}

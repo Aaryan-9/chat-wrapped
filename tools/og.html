@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../css/fonts.css">
+<style>
+body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0C0B12;color:#F5EFE4;font-family:"Bricolage Grotesque";position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(700px 600px at 0% 0%,rgba(123,92,255,.55),transparent 60%),radial-gradient(600px 500px at 100% 100%,rgba(255,79,154,.4),transparent 60%)}
+.copy{position:absolute;left:72px;top:92px;width:560px}
+.eb{font-family:"DM Mono";font-size:20px;letter-spacing:.14em;color:#D7FF3F;margin-bottom:26px}
+h1{font-size:104px;line-height:.9;letter-spacing:-.045em;margin:0;font-weight:800}
+h1 em{font-family:"Instrument Serif";font-style:italic;font-weight:400;color:#D7FF3F;font-size:1.14em;letter-spacing:-.02em}
+p{font-size:25px;color:rgba(245,239,228,.7);margin:30px 0 0;line-height:1.35}
+.c{position:absolute;width:250px;height:444px;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.c canvas{width:100%;height:100%}
+.c1{left:640px;top:120px;transform:rotate(-8deg)}.c2{left:800px;top:70px;transform:rotate(2deg);z-index:2}.c3{left:950px;top:140px;transform:rotate(10deg)}
+</style></head><body><div class="bg"></div>
+<div class="copy"><div class="eb">● CHAT WRAPPED 2026</div><h1>Your group chat, <em>wrapped.</em></h1><p>Who's the night owl, the ghost, the main character? Find out in 30 seconds. 100% private.</p></div>
+<div class="c c1"></div><div class="c c2"></div><div class="c c3"></div>
+<script type="module">
+import { parseChat, chatNameFromFilename } from '../js/parser.js';
+import { computeStats } from '../js/stats.js';
+import { generateDemoChat } from '../js/demo.js';
+import { buildCards, renderCard, loadFonts } from '../js/cards.js';
+await loadFonts();
+const d = generateDemoChat(2026, new Date(2026, 11, 20));
+const s = computeStats(parseChat(d.text).messages, { year: 2026, name: chatNameFromFilename(d.filename) });
+const cards = buildCards(s);
+const ai = cards.findIndex(c => c.id === 'award-night');
+[['.c1', ai], ['.c2', 0], ['.c3', cards.length - 1]].forEach(([sel, i]) => document.querySelector(sel).append(renderCard(cards[i], s, i, cards.length)));
+document.body.dataset.ready = '1';
+</script></body></html>

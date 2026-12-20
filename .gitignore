@@ -1,0 +1,5 @@
+node_modules/
+dist/
+private/
+*.log
+.e2e/

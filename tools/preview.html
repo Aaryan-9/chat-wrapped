@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>card preview</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<style>body{margin:0;background:#222}canvas{display:block}#grid{display:grid;grid-template-columns:repeat(5,360px);gap:16px;padding:16px}#grid:not([style]) canvas{width:360px;height:640px}</style>
+</head><body><div id="grid"></div>
+<script type="module">
+import { parseChat, chatNameFromFilename } from '../js/parser.js';
+import { computeStats } from '../js/stats.js';
+import { generateDemoChat } from '../js/demo.js';
+import { buildCards, renderCard, loadFonts } from '../js/cards.js';
+const q = new URLSearchParams(location.search);
+await loadFonts();
+const demo = generateDemoChat(2026, new Date(2026, 11, 20));
+const s = computeStats(parseChat(demo.text).messages, { year: 2026, name: q.get('name') || chatNameFromFilename(demo.filename) });
+const cards = buildCards(s);
+const grid = document.getElementById('grid');
+if (q.has('card')) {
+  grid.style.cssText = 'display:block;padding:0';
+  const i = +q.get('card');
+  grid.append(renderCard(cards[i], s, i, cards.length));
+} else {
+  cards.forEach((c, i) => grid.append(renderCard(c, s, i, cards.length)));
+}
+document.title = 'done ' + cards.length + ' ' + cards.map(c=>c.id).join(',');
+</script></body></html>

@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const p = await b.newPage();
+await p.setViewport({ width: 1200, height: 630 });
+await p.goto('http://localhost:5173/tools/og.html', { waitUntil: 'networkidle0' });
+await p.waitForSelector('body[data-ready]');
+await new Promise((r) => setTimeout(r, 400));
+await p.screenshot({ path: 'assets/og.png' });
+await b.close();
+console.log('wrote assets/og.png');
