@@ -320,10 +320,9 @@ const parseDay = (k) => { const [y, m, d] = k.split('-').map(Number); return new
 // ---------- cards ----------
 
 function cardCover(ctx, s, th) {
-  // Both come from the chat itself; fallbacks only for chats with no usable words/emojis.
+  // Fixed opener bubble; the emoji bubble uses the chat's own top emoji.
   const top = s.topEmojis[0]?.e || '\u{1F602}';
-  const word = s.topWords.find((w) => !w.w.includes('*'))?.w || 'bro';
-  const bubbleText = word.length <= 5 ? `${word} ${word}??` : `${word}??`;
+  const bubbleText = 'bro bro??';
   // Floating chat bubbles
   bubble(ctx, PX, 330, 430, 120, hexA(C.cream, 0.95), -5, true);
   text(ctx, truncate(ctx, bubbleText, 360, { size: 50, weight: 700 }), PX + 44, 330 + 78, { size: 50, weight: 700, color: C.ink });
