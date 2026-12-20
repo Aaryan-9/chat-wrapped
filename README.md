@@ -36,4 +36,4 @@ the .zip on the site.
 
 ---
 
-Not affiliated with WhatsApp or Meta.
+Built by [Aaryan](https://github.com/Aaryan-9). Not affiliated with WhatsApp or Meta.

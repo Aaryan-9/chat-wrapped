@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 
 const [outDir, chatFile] = process.argv.slice(2);
 mkdirSync(outDir, { recursive: true });
-const URL = 'http://localhost:5173/';
+const URL = process.env.BASE || 'http://localhost:5173/';
 const browser = await puppeteer.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,

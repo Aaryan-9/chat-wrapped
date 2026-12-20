@@ -16,7 +16,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 body {
   margin: 0;
   background: var(--bg);
@@ -152,6 +152,16 @@ h2 em { color: var(--pink); }
 .trust-card:nth-child(1) p { color: rgba(14, 14, 16, .75); }
 .trust-card .big { font-size: 54px; font-weight: 800; letter-spacing: -.045em; display: block; margin-bottom: 14px; }
 .trust-card p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
+.credit { display: flex; justify-content: center; padding: 10px 24px 60px; }
+.credit a {
+  display: inline-flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--ink);
+  padding: 18px 30px; border-radius: 99px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03);
+  transition: transform .25s var(--ease), border-color .25s, background .25s;
+}
+.credit a:hover { transform: translateY(-2px) rotate(-1deg); border-color: var(--lime); background: rgba(215, 255, 63, .06); }
+.credit-by { font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--muted); }
+.credit-name { font-size: 34px; font-weight: 800; letter-spacing: -.035em; color: var(--lime); }
+.credit svg { align-self: center; opacity: .8; }
 .foot a { color: var(--ink); }
 .foot {
   max-width: 1200px; margin: 0 auto; padding: 30px 24px 50px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
